@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "id": "browser",
+  "name": "Browser",
+  "description": "WebKit-based native browser with vertical tabs, split view, adblocker, passwords, and AI tools",
+  "version": "1.0.0",
+  "sdk_version": "^1.0.0",
+  "author": {
+    "name": "Stan",
+    "url": "https://github.com/Stan-btw"
+  },
+  "repository": "https://github.com/Stan-btw/grove-ext-browser",
+  "category": "essentials",
+  "icon": {
+    "lucide": "Globe",
+    "sfSymbol": "globe",
+    "emoji": "🌐"
+  },
+  "runtime": "host-esm",
+  "entry": "dist/entry.js",
+  "keywords": [
+    "browser",
+    "web",
+    "webkit",
+    "tabs",
+    "split",
+    "bookmarks",
+    "downloads"
+  ],
+  "capabilities": [
+    "spawn_windows",
+    "dashboard_tab",
+    "native_webview",
+    "access_network",
+    "keychain",
+    "storage"
+  ],
+  "dashboard": {
+    "section": "essentials",
+    "label": "Browser",
+    "order": 10,
+    "embedded": true,
+    "popoutWindowId": "browser"
+  },
+  "launcher": {
+    "commands": [
+      {
+        "id": "open-browser",
+        "title": "Browser",
+        "subtitle": "WebKit browser with vertical tabs & split view",
+        "keywords": [
+          "browser",
+          "web",
+          "internet",
+          "tabs",
+          "safari"
+        ],
+        "icon": {
+          "emoji": "🌐"
+        },
+        "action": {
+          "type": "open_window",
+          "windowId": "browser"
+        }
+      }
+    ]
+  },
+  "windows": [
+    {
+      "id": "browser",
+      "label": "Browser",
+      "width": 1280,
+      "height": 840,
+      "singleInstance": true
+    }
+  ],
+  "backend": {
+    "type": "none"
+  }
+}
