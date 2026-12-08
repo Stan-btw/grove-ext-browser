@@ -29,19 +29,11 @@
   ],
   "capabilities": [
     "spawn_windows",
-    "dashboard_tab",
     "native_webview",
     "access_network",
     "keychain",
     "storage"
   ],
-  "dashboard": {
-    "section": "essentials",
-    "label": "Browser",
-    "order": 10,
-    "embedded": true,
-    "popoutWindowId": "browser"
-  },
   "launcher": {
     "commands": [
       {
@@ -71,7 +63,8 @@
       "label": "Browser",
       "width": 1280,
       "height": 840,
-      "singleInstance": true
+      "singleInstance": true,
+      "frameless": true
     }
   ],
   "backend": {
