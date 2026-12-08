@@ -18,10 +18,11 @@ import {
   StarOff,
   X,
 } from 'lucide-react';
-import { ContextMenu, type ContextMenuEntry } from '@grove/ui';
+import { ContextMenu, useI18n, type ContextMenuEntry } from '@grove/ui';
 import type { BrowserTabInfo } from '../../ui/browserBridge';
 import { extractDomain } from '../browserUtils';
-const t = (k: string, _p?: any) => k;
+
+type TranslateFn = (key: string, params?: Record<string, unknown>) => string;
 
 export interface TabContextMenuState {
   tab: BrowserTabInfo;
@@ -59,7 +60,8 @@ export interface TabContextMenuActions {
 export function buildTabContextMenuEntries(
   state: TabContextMenuState,
   actions: TabContextMenuActions,
-  extensionMenuItems?: ContextMenuEntry[]
+  extensionMenuItems?: ContextMenuEntry[],
+  t: TranslateFn = (k) => k
 ): ContextMenuEntry[] {
   const { tab } = state;
   const canBookmark = /^https?:\/\//i.test(tab.url);
@@ -277,11 +279,12 @@ export function TabContextMenu({
   extensionMenuItems?: ContextMenuEntry[];
   onClose: () => void;
 }) {
+  const { t } = useI18n();
   return (
     <ContextMenu
       x={x}
       y={y}
-      entries={buildTabContextMenuEntries(state, actions, extensionMenuItems)}
+      entries={buildTabContextMenuEntries(state, actions, extensionMenuItems, t)}
       onClose={onClose}
     />
   );

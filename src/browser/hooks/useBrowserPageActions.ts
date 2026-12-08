@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import type { GroveSettings } from '../../types';
+import { useI18n } from '@grove/ui';
 import { copyText, readClipboardText } from '../../ui/clipboard';
-const t = (k: string, _p?: any) => k;
 import type { BrowserBookmark } from '../components/TabBar';
 import {
   buildSearchUrl,
@@ -67,6 +67,9 @@ export interface UseBrowserPageActionsDeps {
 }
 
 export function useBrowserPageActions(deps: UseBrowserPageActionsDeps) {
+  const { t } = useI18n() as unknown as {
+    t: (key: string, params?: Record<string, unknown>) => string;
+  };
   const {
     activeTabId,
     currentUrl,

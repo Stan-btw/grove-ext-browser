@@ -20,9 +20,10 @@ import {
   Send,
   Sparkles,
 } from 'lucide-react';
-import { ContextMenu, type ContextMenuEntry } from '@grove/ui';
+import { ContextMenu, useI18n, type ContextMenuEntry } from '@grove/ui';
 import type { PageContextMenuPayload } from '../../ui/browserBridge';
-const t = (k: string, _p?: any) => k;
+
+type TranslateFn = (key: string, params?: Record<string, unknown>) => string;
 
 export interface PageContextMenuState {
   canGoBack: boolean;
@@ -71,7 +72,8 @@ export function buildPageContextMenuEntries(
   payload: PageContextMenuPayload,
   state: PageContextMenuState,
   actions: PageContextMenuActions,
-  extensionMenuItems?: ContextMenuEntry[]
+  extensionMenuItems?: ContextMenuEntry[],
+  t: TranslateFn = (k) => k
 ): ContextMenuEntry[] {
   const entries: ContextMenuEntry[] = [];
 
@@ -306,11 +308,12 @@ export function PageContextMenu({
   extensionMenuItems?: ContextMenuEntry[];
   onClose: () => void;
 }) {
+  const { t } = useI18n();
   return (
     <ContextMenu
       x={x}
       y={y}
-      entries={buildPageContextMenuEntries(payload, state, actions, extensionMenuItems)}
+      entries={buildPageContextMenuEntries(payload, state, actions, extensionMenuItems, t)}
       onClose={onClose}
     />
   );

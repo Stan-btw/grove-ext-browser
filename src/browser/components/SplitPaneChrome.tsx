@@ -9,8 +9,7 @@ import {
   type SplitViewState,
 } from '../splitLayout';
 import { FaviconIcon } from './FaviconIcon';
-import { useI18n } from "@grove/ui";
-const t = (k: string, _p?: any) => k;
+import { useI18n } from '@grove/ui';
 
 export interface SplitPaneChromeProps {
   splitView: SplitViewState | null;
@@ -25,7 +24,10 @@ export interface SplitPaneChromeProps {
   onUnsplit: () => void;
 }
 
-function paneLabel(tab?: BrowserTabInfo): string {
+function paneLabel(
+  tab: BrowserTabInfo | undefined,
+  t: (key: string) => string
+): string {
   if (!tab) return t('browser.split.tabFallback');
   return tab.title && tab.title !== 'New Tab' ? tab.title : extractDomain(tab.url);
 }
@@ -131,8 +133,8 @@ export function SplitPaneChrome({
                   splitView.activePane === 0 ? 'bg-foreground' : 'bg-muted-foreground/30'
                 }`}
               />
-              {leftTab && <FaviconIcon url={leftTab.url} title={paneLabel(leftTab)} size={12} />}
-              <span className="truncate">{paneLabel(leftTab)}</span>
+              {leftTab && <FaviconIcon url={leftTab.url} title={paneLabel(leftTab, translate)} size={12} />}
+              <span className="truncate">{paneLabel(leftTab, translate)}</span>
             </button>
 
             <div style={{ width: `${SPLIT_DIVIDER_PX}px` }} className="shrink-0" />
@@ -152,8 +154,8 @@ export function SplitPaneChrome({
                   splitView.activePane === 1 ? 'bg-foreground' : 'bg-muted-foreground/30'
                 }`}
               />
-              {rightTab && <FaviconIcon url={rightTab.url} title={paneLabel(rightTab)} size={12} />}
-              <span className="truncate">{paneLabel(rightTab)}</span>
+              {rightTab && <FaviconIcon url={rightTab.url} title={paneLabel(rightTab, translate)} size={12} />}
+              <span className="truncate">{paneLabel(rightTab, translate)}</span>
             </button>
 
             <div className="ml-1 flex shrink-0 items-center gap-0.5">

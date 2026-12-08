@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import type { GroveSettings } from '../../types';
 import type { BrowserTabInfo } from '../../ui/browserBridge';
+import { useI18n } from '@grove/ui';
 import { shouldPersistBrowserSession } from '../browserUtils';
-const t = (k: string, _p?: any) => k;
 import {
   SPLIT_STATE_STORAGE_KEY,
   clampSplitRatio,
@@ -32,6 +32,7 @@ export function useBrowserSplitView({
   onFocusSplitTab,
   showHud,
 }: UseBrowserSplitViewDeps) {
+  const { t } = useI18n();
   const [splitView, setSplitView] = useState<SplitViewState | null>(null);
   const [splitDropSide, setSplitDropSide] = useState<'left' | 'right' | null>(null);
   const [isDraggingDivider, setIsDraggingDivider] = useState(false);

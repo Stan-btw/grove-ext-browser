@@ -1,5 +1,12 @@
-const formatI18nDate = (d: any, _o?: any) => new Date(d).toLocaleDateString();
-const t = (k: string, _p?: any) => k;
+type TranslateFn = (key: string, params?: Record<string, unknown>) => string;
+type FormatDateFn = (
+  value: Date | number | string,
+  options?: Intl.DateTimeFormatOptions
+) => string;
+
+const defaultFormatDate: FormatDateFn = (d, opts) =>
+  new Date(d).toLocaleDateString(undefined, opts);
+const defaultTranslate: TranslateFn = (k) => k;
 
 export type SearchEngineId =
   | 'google'
@@ -221,7 +228,10 @@ export function newTabUrl(
 }
 
 /** Sidebar/tab title for an internal page, or `''` for a web page. */
-export function internalPageTitle(url?: string | null): string {
+export function internalPageTitle(
+  url?: string | null,
+  t: TranslateFn = defaultTranslate
+): string {
   if (isNewTabUrl(url)) return t('browser.tabs.newTab');
   if (isPreferencesUrl(url)) return t('browser.tabs.settings');
   return '';
@@ -543,7 +553,9 @@ function startOfLocalDay(date: Date): Date {
  */
 export function historyDayBucket(
   seconds: number,
-  now: Date = new Date()
+  now: Date = new Date(),
+  t: TranslateFn = defaultTranslate,
+  formatDate: FormatDateFn = defaultFormatDate
 ): { key: string; label: string } {
   const date = new Date(seconds * 1000);
   const daysAgo = Math.round(
@@ -555,9 +567,9 @@ export function historyDayBucket(
   let label: string;
   if (daysAgo <= 0) label = t('browser.history.today');
   else if (daysAgo === 1) label = t('browser.history.yesterday');
-  else if (daysAgo < 7) label = formatI18nDate(date, { weekday: 'long' });
+  else if (daysAgo < 7) label = formatDate(date, { weekday: 'long' });
   else
-    label = formatI18nDate(date, {
+    label = formatDate(date, {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
@@ -576,11 +588,13 @@ export function historyDayBucket(
  */
 export function groupHistoryByDay<T extends { visited_at: number }>(
   entries: T[],
-  now: Date = new Date()
+  now: Date = new Date(),
+  t: TranslateFn = defaultTranslate,
+  formatDate: FormatDateFn = defaultFormatDate
 ): Array<HistoryDayGroup<T>> {
   const groups: Array<HistoryDayGroup<T>> = [];
   for (const entry of entries) {
-    const { key, label } = historyDayBucket(entry.visited_at, now);
+    const { key, label } = historyDayBucket(entry.visited_at, now, t, formatDate);
     const last = groups[groups.length - 1];
     if (last && last.key === key) last.entries.push(entry);
     else groups.push({ key, label, entries: [entry] });

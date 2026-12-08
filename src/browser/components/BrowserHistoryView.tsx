@@ -36,7 +36,10 @@ export function BrowserHistoryView({
   onOpenInNewTab,
   onClose,
 }: BrowserHistoryViewProps) {
-  const { t: _t } = useI18n(); const t = _t as (k: string, p?: any) => string;
+  const { t, formatDate } = useI18n() as unknown as {
+    t: (key: string, params?: Record<string, unknown>) => string;
+    formatDate: (value: Date | number | string, options?: Intl.DateTimeFormatOptions) => string;
+  };
   const [entries, setEntries] = useState<HistoryEntryLike[]>([]);
   const [query, setQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -91,7 +94,7 @@ export function BrowserHistoryView({
     return () => clearTimeout(timer);
   }, [query, load]);
 
-  const groups = useMemo(() => groupHistoryByDay(entries), [entries]);
+  const groups = useMemo(() => groupHistoryByDay(entries, new Date(), t, formatDate), [entries, t, formatDate]);
 
   const handleClear = useCallback(() => {
     if (!confirmClear) {

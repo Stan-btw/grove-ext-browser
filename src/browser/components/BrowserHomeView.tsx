@@ -37,11 +37,15 @@ export interface BrowserHomeViewProps {
   onFocusOmnibar: () => void;
 }
 
-import { useI18n } from "@grove/ui";
-const formatDate = (d: any, _o?: any) => new Date(d).toLocaleDateString();
-const t = (k: string, _p?: any) => k;
+import { useI18n } from '@grove/ui';
 
-function greeting(now: Date): string {
+type TranslateFn = (key: string, params?: Record<string, unknown>) => string;
+type FormatDateFn = (
+  value: Date | number | string,
+  options?: Intl.DateTimeFormatOptions
+) => string;
+
+function greeting(now: Date, t: TranslateFn): string {
   const hour = now.getHours();
   if (hour < 6) return t('browser.home.greetingNight');
   if (hour < 12) return t('browser.home.greetingMorning');
@@ -49,7 +53,7 @@ function greeting(now: Date): string {
   return t('browser.home.greetingEvening');
 }
 
-function downloadDate(seconds: number): string {
+function downloadDate(seconds: number, formatDate: FormatDateFn): string {
   try {
     return formatDate(seconds * 1000, {
       day: 'numeric',
@@ -79,7 +83,10 @@ export function BrowserHomeView({
   onOpenPreferences,
   onFocusOmnibar,
 }: BrowserHomeViewProps) {
-  const formatLocalizedDate = (d: any, _o?: any) => new Date(d).toLocaleDateString();
+  const { t, formatDate: formatLocalizedDate } = useI18n() as unknown as {
+    t: (key: string, params?: Record<string, unknown>) => string;
+    formatDate: (value: Date | number | string, options?: Intl.DateTimeFormatOptions) => string;
+  };
   const [history, setHistory] = useState<HistoryEntryLike[]>([]);
   const [downloads, setDownloads] = useState<BrowserDownload[]>([]);
   const mountedRef = useRef(true);
@@ -138,7 +145,7 @@ export function BrowserHomeView({
             })}
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
-            {greeting(now)}
+            {greeting(now, t)}
             {name ? `, ${name}` : ''}
           </h1>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -279,7 +286,7 @@ export function BrowserHomeView({
                           {entry.filename}
                         </span>
                         <span className="shrink-0 font-mono text-[9px] text-muted-foreground/70">
-                          {downloadDate(entry.started_at)}
+                          {downloadDate(entry.started_at, formatLocalizedDate)}
                         </span>
                       </button>
                       <button

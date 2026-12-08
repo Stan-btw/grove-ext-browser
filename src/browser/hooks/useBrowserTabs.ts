@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, type Dispatch, type RefObject, type SetStateAction } from 'react';
+import { useI18n } from '@grove/ui';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { listen } from '@tauri-apps/api/event';
 import type { GroveSettings } from '../../types';
@@ -52,6 +53,7 @@ export interface UseBrowserTabsDeps {
 }
 
 export function useBrowserTabs(deps: UseBrowserTabsDeps) {
+  const { t } = useI18n();
   const {
     explicitUrl,
     tabs,
@@ -107,7 +109,7 @@ export function useBrowserTabs(deps: UseBrowserTabsDeps) {
           setActiveTabId(active.id);
           setCurrentUrl(active.url);
           setDisplayTitle(
-            internalPageTitle(active.url) || active.title || extractDomain(active.url)
+            internalPageTitle(active.url, t) || active.title || extractDomain(active.url)
           );
           setCanGoBack(active.can_go_back);
           setCanGoForward(active.can_go_forward);
@@ -162,7 +164,7 @@ export function useBrowserTabs(deps: UseBrowserTabsDeps) {
             setActiveTabId(tab.id);
             setCurrentUrl(tab.url);
             setDisplayTitle(
-              internalPageTitle(tab.url) || tab.title || extractDomain(tab.url)
+              internalPageTitle(tab.url, t) || tab.title || extractDomain(tab.url)
             );
             setIsLoading(!isInternalBrowserUrl(tab.url));
             recordVisit(tab.url, tab.title);
@@ -184,7 +186,7 @@ export function useBrowserTabs(deps: UseBrowserTabsDeps) {
           setActiveTabId(tab.id);
           setCurrentUrl(tab.url);
           setDisplayTitle(
-            internalPageTitle(tab.url) || tab.title || extractDomain(tab.url)
+            internalPageTitle(tab.url, t) || tab.title || extractDomain(tab.url)
           );
           setIsLoading(!isInternalBrowserUrl(tab.url));
           recordVisit(tab.url, tab.title);
@@ -382,7 +384,7 @@ export function useBrowserTabs(deps: UseBrowserTabsDeps) {
           setCurrentUrl(newTab.url);
           setInputValue(newTab.url);
           setDisplayTitle(
-            internalPageTitle(newTab.url) || newTab.title || extractDomain(newTab.url)
+            internalPageTitle(newTab.url, t) || newTab.title || extractDomain(newTab.url)
           );
           setIsLoading(!isInternalBrowserUrl(newTab.url));
           recordVisit(newTab.url, newTab.title);
@@ -450,7 +452,7 @@ export function useBrowserTabs(deps: UseBrowserTabsDeps) {
             setCurrentUrl(tab.url);
             setInputValue(tab.url);
             setDisplayTitle(
-              internalPageTitle(tab.url) || tab.title || extractDomain(tab.url)
+              internalPageTitle(tab.url, t) || tab.title || extractDomain(tab.url)
             );
             setCanGoBack(tab.can_go_back);
             setCanGoForward(tab.can_go_forward);

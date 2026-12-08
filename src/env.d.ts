@@ -24,7 +24,14 @@ declare module '@grove/ui' {
   export const Switch: ComponentType<Record<string, unknown>>;
   export const ContextMenu: ComponentType<Record<string, unknown>>;
   export function openNativeContextMenu(entries: ContextMenuEntry[]): Promise<boolean>;
-  export function useI18n(): { locale: string; t: (key: string) => string };
+  export function useI18n(): {
+    locale: string;
+    t: (key: string, params?: Record<string, unknown>) => string;
+    formatDate: (
+      value: Date | number | string,
+      options?: Intl.DateTimeFormatOptions
+    ) => string;
+  };
   export function cn(...inputs: unknown[]): string;
 }
 

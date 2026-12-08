@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-const t = (k: string, _p?: any) => k;
+import { useI18n } from '@grove/ui';
 import { clampCompactSidebarWidth } from '../browserUtils';
 
 const COMPACT_SIDEBAR_WIDTH_KEY = 'grove_browser_compact_sidebar_width';
@@ -40,6 +40,7 @@ export function useBrowserCompactMode({
   shortcutsModalOpen,
   showHud,
 }: UseBrowserCompactModeOptions) {
+  const { t } = useI18n();
   const [isCompactMode, setIsCompactMode] = useState<boolean>(() => {
     try {
       return localStorage.getItem('grove_browser_compact_mode') === 'true';

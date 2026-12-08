@@ -6,8 +6,8 @@ import {
   type BrowserTabInfo,
   type PageContextMenuPayload,
 } from '../../ui/browserBridge';
+import { useI18n } from '@grove/ui';
 import { isInternalBrowserUrl, pageContextMenuPosition } from '../browserUtils';
-const t = (k: string, _p?: any) => k;
 import { isWebTabForSplit, type SplitViewState } from '../splitLayout';
 import { isProtectedTab, partitionTabs } from '../tabSections';
 import type { BrowserBookmark } from '../components/TabBar';
@@ -68,6 +68,7 @@ export interface UseBrowserContextMenusDeps {
 }
 
 export function useBrowserContextMenus(deps: UseBrowserContextMenusDeps) {
+  const { t } = useI18n();
   const {
     activeTabId,
     tabs,

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type Dispatch, type RefObject, type SetStateAction } from 'react';
+import { useI18n } from '@grove/ui';
 import { listen } from '@tauri-apps/api/event';
 import type { GroveSettings } from '../../types';
 import {
@@ -55,6 +56,7 @@ export interface UseBrowserNativeSyncDeps {
 }
 
 export function useBrowserNativeSync(deps: UseBrowserNativeSyncDeps) {
+  const { t } = useI18n();
   const {
     tabsRef,
     activeTabId,
@@ -204,7 +206,7 @@ export function useBrowserNativeSync(deps: UseBrowserNativeSyncDeps) {
       }
       if (active.title) {
         setDisplayTitle(
-          internalPageTitle(active.url) || active.title || extractDomain(active.url)
+          internalPageTitle(active.url, t) || active.title || extractDomain(active.url)
         );
       }
     })

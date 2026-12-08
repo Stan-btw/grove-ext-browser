@@ -98,6 +98,7 @@ export interface TabBarProps {
   onCloseFind?: () => void;
   onOpenQuickSearch?: () => void;
   onToggleSidebar?: () => void;
+  hideTrafficLights?: boolean;
 }
 
 export function TabBar({
@@ -158,6 +159,7 @@ export function TabBar({
   onCloseFind,
   onOpenQuickSearch,
   onToggleSidebar,
+  hideTrafficLights,
 }: TabBarProps) {
   const { t: _t } = useI18n(); const t = _t as (k: string, p?: any) => string;
   const [bookmarksExpanded, setBookmarksExpanded] = useState(false);
@@ -336,6 +338,7 @@ export function TabBar({
         {compactMode ? (
           <TabBarCompactHeader
             compactNarrow={viewportWidth < 760}
+            hideTrafficLights={hideTrafficLights}
             compactPinned={compactPinned}
             onToggleCompactPin={onToggleCompactPin}
             onToggleCompactMode={onToggleCompactMode}

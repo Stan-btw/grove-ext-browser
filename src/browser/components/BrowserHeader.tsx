@@ -91,6 +91,7 @@ export interface BrowserHeaderProps {
   onCloseFind: () => void;
   showProgress: boolean;
   progress: number;
+  hideTrafficLights?: boolean;
 }
 
 export function BrowserHeader(props: BrowserHeaderProps) {
@@ -145,6 +146,7 @@ export function BrowserHeader(props: BrowserHeaderProps) {
     onCloseFind,
     showProgress,
     progress,
+    hideTrafficLights,
   } = props;
 
   return (
@@ -158,8 +160,12 @@ export function BrowserHeader(props: BrowserHeaderProps) {
           className={`flex items-center min-w-0 ${isNarrow ? 'gap-0.5' : 'gap-1'}`}
           data-tauri-drag-region
         >
-          <MacTrafficLights />
-          {!isVeryNarrow && <div className="h-3.5 w-px bg-border/60 mx-1 shrink-0" />}
+          {!hideTrafficLights && (
+            <>
+              <MacTrafficLights />
+              {!isVeryNarrow && <div className="h-3.5 w-px bg-border/60 mx-1 shrink-0" />}
+            </>
+          )}
 
           <button
             type="button"

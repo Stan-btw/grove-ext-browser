@@ -49,6 +49,7 @@ export interface TabBarCompactHeaderProps {
   onFindNext?: () => void;
   onFindPrev?: () => void;
   onCloseFind?: () => void;
+  hideTrafficLights?: boolean;
 }
 
 export function TabBarCompactHeader(props: TabBarCompactHeaderProps) {
@@ -81,6 +82,7 @@ export function TabBarCompactHeader(props: TabBarCompactHeaderProps) {
     onFindNext,
     onFindPrev,
     onCloseFind,
+    hideTrafficLights,
   } = props;
 
   return (
@@ -91,7 +93,7 @@ export function TabBarCompactHeader(props: TabBarCompactHeaderProps) {
           compactNarrow ? 'px-2' : 'px-3'
         }`}
       >
-        <MacTrafficLights className="pl-0.5" />
+        {!hideTrafficLights ? <MacTrafficLights className="pl-0.5" /> : <div />}
 
         <div className="flex items-center gap-0.5" data-tauri-drag-region>
           {onToggleCompactPin && (

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useI18n } from '@grove/ui';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import {
   Bookmark,
@@ -66,8 +67,9 @@ export {
   isCompactDismissInsideSidebar,
 };
 
-export function BrowserView() {
+export function BrowserView({ embedded = false }: { embedded?: boolean } = {}) {
   useApplyTheme();
+  const { t } = useI18n();
 
   const params = new URLSearchParams(window.location.search);
   const explicitUrl = params.get('url');
@@ -211,14 +213,14 @@ export function BrowserView() {
         setCurrentUrl(target.url);
         setInputValue(target.url);
         setDisplayTitle(
-          internalPageTitle(target.url) || target.title || extractDomain(target.url)
+          internalPageTitle(target.url, t) || target.title || extractDomain(target.url)
         );
         setCanGoBack(target.can_go_back);
         setCanGoForward(target.can_go_forward);
         setIsLoading(target.is_loading);
       }
     },
-    []
+    [t]
   );
 
   const split = useBrowserSplitView({
@@ -580,12 +582,13 @@ export function BrowserView() {
           e.preventDefault();
         }
       }}
-      className={`flex h-screen w-screen flex-col overflow-hidden text-foreground font-sans select-none ${
-        (compactLayout && !compactNewTab) || overlayMode ? 'bg-transparent' : 'grove-glass-window'
-      } ${compactLayout && !compactNewTab ? '' : 'rounded-[var(--radius-window,16px)]'}`}
+      className={`flex ${embedded ? 'h-full w-full' : 'h-screen w-screen'} flex-col overflow-hidden text-foreground font-sans select-none ${
+        embedded || (compactLayout && !compactNewTab) || overlayMode ? 'bg-transparent' : 'grove-glass-window'
+      } ${embedded || (compactLayout && !compactNewTab) ? '' : 'rounded-[var(--radius-window,16px)]'}`}
     >
       {!compactLayout && (
         <BrowserHeader
+          hideTrafficLights={embedded}
           isNarrow={isNarrow}
           isVeryNarrow={isVeryNarrow}
           overlayMode={overlayMode}
@@ -706,6 +709,7 @@ export function BrowserView() {
           onCloseFind={pageActions.handleCloseFind}
           onOpenQuickSearch={() => setQuickSearchOpen(true)}
           onToggleSidebar={handleToggleSidebar}
+          hideTrafficLights={embedded}
         />
 
         <div
